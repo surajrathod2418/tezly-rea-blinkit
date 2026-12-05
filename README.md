@@ -12,9 +12,10 @@ LangChain + LangGraph · Claude Opus 5.5 · Transformers.js (local embeddings)
 - Home feed built from server-defined blocks, category pages, product pages with pack sizes, similar products
 - Search with autosuggest and typo-tolerant matching, plus semantic (vector) search
 - Cart priced by the server: delivery / handling / small-cart / surge fees, tip, donation; quantities capped to stock
-- Store-switch handling: unavailable items are flagged, with replacement suggestions
+- Store-switch handling: unavailable items are flagged, with replacement suggestions and per-pack / order-total price comparisons
 - Email-code login, saved addresses, checkout → payment session → mock payment → order
-- Live order tracking (simulated store, rider and timeline), cancellation before packing, reorder
+- Live order tracking (simulated store, rider and timeline), cancellation before packing, and one-tap reorder with current stock and prices
+- Personalized sale picks from categories a signed-in shopper buys most often
 - **AI (optional, needs an Anthropic key):**
   - natural-language search ("healthy breakfast under ₹300") — *LangChain*
   - shopping assistant that searches, plans meals and edits your cart — *LangGraph agent*

@@ -2,12 +2,13 @@ import "server-only";
 import { aiEnabled } from "./ai/model";
 import type { Block, Layout } from "./blocks";
 import { getCategories, railProducts } from "./catalog";
+import { personalizedOffers } from "./personalized-offers";
 
 export function categoryHref(topSlug: string, subId: number) {
   return `/cn/${topSlug}/${subId}`;
 }
 
-export async function homeLayout(storeId: number, etaMinutes: number | null): Promise<Layout> {
+export async function homeLayout(storeId: number, etaMinutes: number | null, userId?: string | null): Promise<Layout> {
   const { top, children } = await getCategories();
   const blocks: Block[] = [
     {
@@ -39,6 +40,21 @@ export async function homeLayout(storeId: number, etaMinutes: number | null): Pr
       items: top.map((c) => ({ name: c.name, emoji: c.emoji, href: categoryHref(c.slug, children.get(c.id)?.[0]?.id ?? 0) })),
     },
   });
+
+  if (userId) {
+    const offers = await personalizedOffers(storeId, userId);
+    if (offers.products.length > 0) {
+      blocks.push({
+        type: "product_rail",
+        id: "personalized-offers",
+        data: {
+          title: "Offers picked for you",
+          subtitle: offers.basedOn.length ? `Discounts in categories you shop most: ${offers.basedOn.join(", ")}` : "Discounts based on your past orders",
+          products: offers.products,
+        },
+      });
+    }
+  }
 
   const shelves = await Promise.all(
     top.slice(0, 6).map(async (c) => {

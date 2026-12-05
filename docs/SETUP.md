@@ -64,7 +64,7 @@ Open <http://localhost:3000>.
 
 ### 5. Try the whole flow
 
-1. **Pick a location**: the picker opens automatically. Choose *Gachibowli* (or allow GPS if you're in Hyderabad).
+1. **Pick a location**: the picker opens automatically. Choose *Indiranagar* (or allow GPS if you're in Bangalore).
 2. **Browse**: the home page shows categories and shelves. The delivery time in the header comes from the nearest store.
 3. **Search**: type `milk`, then try `snacks for movie night`.
 4. **Cart**: add items, then open **My Cart**. The bill is priced by the server: delivery, handling, small-cart and surge fees, tip and donation.

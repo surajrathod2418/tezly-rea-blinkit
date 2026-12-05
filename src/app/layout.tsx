@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import { CartDrawer } from "@/components/cart-drawer";
 import { ShoppingAssistant } from "@/components/chat";
 import { Header } from "@/components/header";
@@ -11,8 +10,6 @@ import { APP_NAME, APP_TAGLINE } from "@/lib/config";
 import { currentUser } from "@/lib/supabase/server";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-
 export const metadata: Metadata = {
   title: `${APP_NAME} — ${APP_TAGLINE}`,
   description: "Groceries and essentials delivered in minutes, with an AI shopping assistant.",
@@ -23,7 +20,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [location, user] = await Promise.all([getLocation(), currentUser().catch(() => null)]);
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en">
       <body className="min-h-screen font-sans antialiased">
         <Providers initialLocation={location} aiEnabled={aiEnabled()} userEmail={user?.email ?? null}>
           <Header />

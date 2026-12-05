@@ -17,6 +17,7 @@ interface CartCtx {
   approxTotal: number;
   qtyOf: (variantId: number) => number;
   setQty: (card: Pick<ProductCard, "variantId" | "name" | "price" | "emoji" | "unit">, qty: number) => void;
+  addLines: (lines: (CartLine & Omit<CartItem, "variantId" | "qty">)[]) => void;
   replaceLines: (lines: CartLine[], known?: Map<number, Omit<CartItem, "variantId" | "qty">>) => void;
   clear: () => void;
 }
@@ -54,6 +55,21 @@ function CartProvider({ children }: { children: ReactNode }) {
         const item = { variantId: card.variantId, qty, name: card.name, price: card.price, emoji: card.emoji, unit: card.unit };
         // Keep position of existing lines stable.
         persist(existing ? items.map((i) => (i.variantId === card.variantId ? item : i)) : [...items, item]);
+      },
+      addLines: (lines) => {
+        const merged = new Map(items.map((item) => [item.variantId, item]));
+        for (const line of lines) {
+          const previous = merged.get(line.variantId);
+          merged.set(line.variantId, {
+            variantId: line.variantId,
+            qty: Math.min(50, (previous?.qty ?? 0) + line.qty),
+            name: line.name,
+            price: line.price,
+            emoji: line.emoji,
+            unit: line.unit,
+          });
+        }
+        persist([...merged.values()]);
       },
       replaceLines: (lines, known) => {
         const old = new Map(items.map((i) => [i.variantId, i]));

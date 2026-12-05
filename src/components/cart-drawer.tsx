@@ -131,6 +131,7 @@ export function CartDrawer() {
                   {(subs[d.variantId] ?? []).length > 0 && (
                     <div className="mt-2 space-y-1">
                       <p className="text-xs text-zinc-600">Try instead:</p>
+                      <p className="text-xs text-zinc-500">Compared with {d.name} at {rupees(d.price)} per pack.</p>
                       {subs[d.variantId].map((s) => (
                         <button
                           key={s.card.variantId}
@@ -143,6 +144,11 @@ export function CartDrawer() {
                           <span>
                             {s.card.emoji} {s.card.name} · {s.card.unit}
                             <span className="block text-xs text-zinc-500">{s.reason}</span>
+                            <span className="block text-xs text-zinc-600">
+                              {s.card.price === d.price
+                                ? "Same as your cart price"
+                                : `${rupees(Math.abs(s.card.price - d.price))} ${s.card.price > d.price ? "more" : "less"} per pack · ${rupees(Math.abs(s.card.price - d.price) * d.qty)} ${s.card.price > d.price ? "more" : "less"} for ${d.qty}`}
+                            </span>
                           </span>
                           <span className="font-semibold">{rupees(s.card.price)} ⇄</span>
                         </button>

@@ -54,6 +54,7 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
                     </Link>
                   )}
                 </div>
+                {b.data.subtitle && <p className="-mt-2 mb-3 text-sm text-zinc-500">{b.data.subtitle}</p>}
                 <ProductRail products={b.data.products} />
               </section>
             );

@@ -2,14 +2,14 @@
 import Link from "next/link";
 import { use, useCallback, useEffect, useState } from "react";
 import { ChatBox } from "@/components/chat";
-import { rupees, useApp, useCart } from "@/components/providers";
+import { ReorderButton } from "@/components/reorder-button";
+import { rupees, useApp } from "@/components/providers";
 import type { OrderView } from "@/lib/orders";
 import { STAGE_TEXT, STAGES } from "@/lib/orderSim";
 
 export default function OrderPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { aiEnabled } = useApp();
-  const cart = useCart();
   const [order, setOrder] = useState<OrderView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [supportOpen, setSupportOpen] = useState(false);
@@ -42,12 +42,6 @@ export default function OrderPage({ params }: { params: Promise<{ id: string }> 
     const data = await res.json();
     if (!res.ok) return alert(data.error);
     load();
-  }
-
-  function reorder() {
-    if (!order) return;
-    for (const l of order.lines) cart.setQty({ variantId: l.variant_id, name: l.name, price: Number(l.unit_price), emoji: l.emoji, unit: l.unit_label }, l.qty);
-    alert("Items added to your cart.");
   }
 
   if (error) return <p className="py-20 text-center text-zinc-600">{error === "needs_login" ? "Please log in to see this order." : error}</p>;
@@ -136,9 +130,7 @@ export default function OrderPage({ params }: { params: Promise<{ id: string }> 
       </section>
 
       <div className="flex flex-wrap gap-2">
-        <button onClick={reorder} className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
-          Reorder
-        </button>
+        <ReorderButton orderId={order.id} className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white" />
         {(order.status === "placed" || order.status === "confirmed") && (
           <button onClick={cancel} className="rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold text-red-700">
             Cancel order

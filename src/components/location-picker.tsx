@@ -85,7 +85,7 @@ export function LocationPicker() {
         )}
 
         <div>
-          <h3 className="mb-2 text-sm font-semibold text-zinc-500">Popular areas (Hyderabad)</h3>
+          <h3 className="mb-2 text-sm font-semibold text-zinc-500">Popular areas (Bangalore)</h3>
           <div className="grid grid-cols-2 gap-2">
             {PRESET_LOCATIONS.map((p) => (
               <button key={p.label} disabled={busy} onClick={() => choose({ ...p })} className="rounded-lg border border-zinc-200 p-3 text-left text-sm font-medium hover:border-brand">

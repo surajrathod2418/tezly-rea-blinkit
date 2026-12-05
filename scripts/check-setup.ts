@@ -26,7 +26,7 @@ async function main() {
     const { error } = await admin.from(t).select("*", { head: true, count: "exact" });
     error ? bad(`table ${t}: ${error.message}`, "run supabase/migrations/0001…0003 in the SQL editor (docs/DATABASE.md step 4)") : ok(`table ${t}`);
   }
-  const rpc = await admin.rpc("resolve_stores", { p_lat: 17.4401, p_lng: 78.3489 });
+  const rpc = await admin.rpc("resolve_stores", { p_lat: 12.9784, p_lng: 77.6408 });
   rpc.error ? bad(`function resolve_stores: ${rpc.error.message}`, "run supabase/migrations/0002_functions.sql") : ok("function resolve_stores (PostGIS)");
 
   console.log("\n3. Seed data");
@@ -36,7 +36,7 @@ async function main() {
   for (const [t, n] of counts) n > 0 ? ok(`${t}: ${n} rows`) : bad(`${t} is empty`, "run: npm run db:seed");
   const emb = await admin.from("products").select("id", { head: true, count: "exact" }).not("embedding", "is", null);
   (emb.count ?? 0) > 0 ? ok(`embeddings: ${emb.count} products`) : console.log("  • no embeddings yet (semantic search off) → npm run db:seed");
-  if (!rpc.error) (rpc.data?.length ?? 0) > 0 ? ok(`Gachibowli is served by ${rpc.data.length} store(s)`) : bad("no store serves Gachibowli", "run: npm run db:seed");
+  if (!rpc.error) (rpc.data?.length ?? 0) > 0 ? ok(`Indiranagar is served by ${rpc.data.length} store(s)`) : bad("no store serves Indiranagar", "run: npm run db:seed");
 
   console.log("\n4. Public access (anon key + RLS)");
   const pub = createClient(url, anon, { auth: { persistSession: false } });

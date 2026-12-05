@@ -90,7 +90,7 @@ npm run db:seed
 ```
 
 This creates:
-- 4 dark stores in Hyderabad: Gachibowli, Madhapur, Kondapur (express) and one wide-area long-tail store
+- 6 dark stores in Bangalore: Indiranagar, Koramangala, Whitefield, HSR Layout, Jayanagar (express) and one wide-area long-tail store
 - 14 categories / 35 sub-categories
 - 191 products with 210 pack sizes, from made-up brands
 - per-store stock (some items deliberately out of stock or missing at some stores, so you can see substitutes in action)
@@ -149,4 +149,4 @@ rules (the public key must *not* be able to read orders), and whether AI is conf
 | Seed: `new row violates row-level security` | You put the anon key in `SUPABASE_SERVICE_ROLE_KEY`. Use the secret/service_role key. |
 | Login email has a link, no code | Do step 6.2 (add `{{ .Token }}` to the templates). |
 | `Email rate limit exceeded` | Built-in email limit hit: wait an hour or set up custom SMTP (step 6.3). |
-| Location says "we don't deliver there" | Only the seeded Hyderabad zones are served. Pick a preset area in the location picker. |
+| Location says "we don't deliver there" | Only the seeded Bangalore zones are served. Pick a preset area in the location picker. |
