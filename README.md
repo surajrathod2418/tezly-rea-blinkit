@@ -6,7 +6,7 @@
 
 A full-stack quick-commerce experience with store-aware inventory, transparent cart pricing, useful reorders, personalized deals, and an optional AI shopping assistant.
 
-[Features](#-what-makes-tezly-different) · [Quick start](#-run-locally) · [Architecture](#-how-it-works) · [Setup guide](docs/SETUP.md)
+[Features](#-what-makes-tezly-different) · [Architecture](#-how-it-works) · [Setup guide](docs/SETUP.md)
 
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -40,61 +40,6 @@ Tezly is a personal learning project exploring how a modern grocery delivery app
 - **AI:** LangChain and LangGraph with an optional Anthropic API key
 - **Embeddings:** Transformers.js with a local MiniLM model
 
-## 🚀 Run locally
-
-### Requirements
-
-- Node.js 20 or newer
-- npm
-- A Supabase project
-- An Anthropic API key only if you want the AI features
-
-### 1. Install and configure
-
-```bash
-npm install
-cp .env.example .env.local
-```
-
-On Windows PowerShell, use `Copy-Item .env.example .env.local` instead of `cp`.
-
-Fill in the Supabase values in `.env.local`:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_publishable_key
-SUPABASE_SERVICE_ROLE_KEY=your_secret_key
-```
-
-Keep `SUPABASE_SERVICE_ROLE_KEY` server-side. Never commit it or rename it to a `NEXT_PUBLIC_` variable. Add `ANTHROPIC_API_KEY` only when enabling AI features.
-
-### 2. Create the database
-
-Run these files in order in the Supabase SQL Editor:
-
-1. [`supabase/migrations/0001_schema.sql`](supabase/migrations/0001_schema.sql)
-2. [`supabase/migrations/0002_functions.sql`](supabase/migrations/0002_functions.sql)
-3. [`supabase/migrations/0003_rls.sql`](supabase/migrations/0003_rls.sql)
-
-### 3. Load the Bangalore demo catalog
-
-```bash
-npm run db:seed:fast
-npm run check:setup
-```
-
-`db:seed:fast` skips product embeddings, so the catalog loads without the model download. Use `npm run db:seed` to also create embeddings for semantic search; the first run downloads the model.
-
-> **Seeding resets demo data.** Running either seed command again clears catalog tables and existing orders before rebuilding them. Avoid rerunning it on a database whose orders you want to keep.
-
-### 4. Start Tezly
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000), then choose one of the five Bangalore areas.
-
 ## 🧭 How it works
 
 1. **Location selects a store.** A PostGIS function finds stores serving the chosen coordinates.
@@ -104,20 +49,6 @@ Open [http://localhost:3000](http://localhost:3000), then choose one of the five
 5. **Purchase history improves discovery.** Personalized offers rank currently discounted products in a shopper's most-purchased categories.
 
 For the full system diagram and code map, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). For database setup and troubleshooting, see [`docs/DATABASE.md`](docs/DATABASE.md) and [`docs/SETUP.md`](docs/SETUP.md).
-
-## 🧪 Useful commands
-
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm start` | Serve the production build |
-| `npm run typecheck` | Check TypeScript types |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run unit tests |
-| `npm run db:seed:fast` | Rebuild demo data without embeddings; resets existing demo orders |
-| `npm run db:seed` | Rebuild demo data and embeddings; resets existing demo orders |
-| `npm run check:setup` | Check environment, schema, seed data, and RLS |
 
 ## 🔐 Environment and security
 
